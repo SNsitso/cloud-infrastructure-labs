@@ -1,0 +1,29 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+credentials*
+*secret*
+vault-password*
+.vault_pass
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!example.tfvars
+crash.log
+
+# Ansible
+*.retry
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
