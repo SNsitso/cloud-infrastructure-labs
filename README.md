@@ -31,7 +31,7 @@ Tasks come from a training lab environment unless stated otherwise. Personal imp
 
 | # | Task | Domain | Key skills | Status |
 |---|------|--------|------------|--------|
-| — | *First task coming soon* | | | |
+| 001 | [EC2 key pair](task-001-ec2-key-pair/) | AWS EC2 | Key pairs, SSH authentication, regions | ✅ |
 
 Status legend: ✅ completed · 🔄 in progress · 📌 extended into a project
 
