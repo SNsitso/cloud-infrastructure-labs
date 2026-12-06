@@ -33,6 +33,7 @@ Tasks come from a training lab environment unless stated otherwise. Personal imp
 |---|------|--------|------------|--------|
 | 001 | [EC2 key pair](task-001-ec2-key-pair/) | AWS EC2 | Key pairs, SSH authentication, regions | ✅ |
 | 002 | [Security group](task-002-security-group/) | AWS EC2 / Network security | Security groups, inbound rules, CIDR, SSH hardening | ✅ |
+| 003 | [Subnet in the default VPC](task-003-subnet/) | AWS VPC / Networking | Subnets, CIDR planning, AZs, reserved addresses | ✅ |
 
 Status legend: ✅ completed · 🔄 in progress · 📌 extended into a project
 
