@@ -2,7 +2,7 @@
 
 Hands-on cloud infrastructure exercises, documented as evidence of skill: what I deployed, how I reasoned about the design, how I verified it, and what I learned from the problems along the way.
 
-**Author:** Serge Nyuiadzi — Junior DevOps Engineer / Cloud & Linux Systems Administrator
+**Author:** Serge Nyuiadzi - Junior DevOps Engineer / Cloud & Linux Systems Administrator
 **Companion repository:** [devops-engineering-labs](https://github.com/SNsitso/devops-engineering-labs)
 
 ## Purpose
@@ -34,6 +34,7 @@ Tasks come from a training lab environment unless stated otherwise. Personal imp
 | 001 | [EC2 key pair](task-001-ec2-key-pair/) | AWS EC2 | Key pairs, SSH authentication, regions | ✅ |
 | 002 | [Security group](task-002-security-group/) | AWS EC2 / Network security | Security groups, inbound rules, CIDR, SSH hardening | ✅ |
 | 003 | [Subnet in the default VPC](task-003-subnet/) | AWS VPC / Networking | Subnets, CIDR planning, AZs, reserved addresses | ✅ |
+| 004 | [S3 bucket versioning](task-004-s3-versioning/) | AWS S3 / Data protection | Versioning, delete markers, object recovery | ✅ |
 
 Status legend: ✅ completed · 🔄 in progress · 📌 extended into a project
 
