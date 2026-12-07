@@ -1,4 +1,4 @@
-# Task 001 — EC2 Key Pair
+# Task 001 - EC2 Key Pair
 
 > **Domain:** AWS / EC2 / Access management
 > **Source:** Training lab *(+ personal notes on key handling, see below)*
@@ -16,16 +16,16 @@ Key pairs are the standard way to log into EC2 Linux instances: no password trav
 
 ## Key concepts
 
-- **Key pair** — AWS stores the **public key**; when an instance is launched with this key pair, the public key is written to `~/.ssh/authorized_keys` of the default user. The **private key** stays with me and proves my identity during the SSH handshake.
-- **One-time download** — AWS does not keep the private key. It is downloaded once at creation; if it is lost, it cannot be recovered and a new key pair must be created.
-- **RSA vs ED25519** — RSA is the most widely compatible type and is required for Windows instances (used to decrypt the administrator password). ED25519 is shorter and more modern, but the task required RSA.
-- **Regional resource** — a key pair exists only in the region where it was created. The same key pair created in another region would not be visible in `us-east-1`.
+- **Key pair** - AWS stores the **public key**; when an instance is launched with this key pair, the public key is written to `~/.ssh/authorized_keys` of the default user. The **private key** stays with me and proves my identity during the SSH handshake.
+- **One-time download** - AWS does not keep the private key. It is downloaded once at creation; if it is lost, it cannot be recovered and a new key pair must be created.
+- **RSA vs ED25519** - RSA is the most widely compatible type and is required for Windows instances (used to decrypt the administrator password). ED25519 is shorter and more modern, but the task required RSA.
+- **Regional resource** - a key pair exists only in the region where it was created. The same key pair created in another region would not be visible in `us-east-1`.
 
 ## Design & approach
 
 Done in the AWS Management Console:
 
-1. Checked that the selected region was **US East (N. Virginia) — us-east-1** *before* creating anything, because key pairs are regional.
+1. Checked that the selected region was **US East (N. Virginia) - us-east-1** *before* creating anything, because key pairs are regional.
 2. Opened **EC2 → Network & Security → Key Pairs → Create key pair**.
 3. Set:
    - Name: `datacenter-kp`
@@ -59,7 +59,7 @@ aws ec2 describe-key-pairs --key-names datacenter-kp --region us-east-1 \
 
 ## Issues & fixes
 
-No issues during this task. The main risk is creating the key pair in the wrong region — checked first.
+No issues during this task. The main risk is creating the key pair in the wrong region - checked first.
 
 ## Personal improvements
 

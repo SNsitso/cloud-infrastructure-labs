@@ -1,4 +1,4 @@
-# Task 002 — Security Group
+# Task 002 - Security Group
 
 > **Domain:** AWS / EC2 / Network security
 > **Source:** Training lab *(+ personal notes on SSH hardening, see below)*
@@ -20,12 +20,12 @@ Second step of the incremental AWS migration: create a security group that the f
 
 ## Key concepts
 
-- **Security group** — a virtual firewall attached to the network interfaces of instances. It only contains **allow** rules: anything not explicitly allowed is denied.
-- **Stateful** — when inbound traffic is allowed, the response is automatically allowed back out, without an outbound rule. By default, all outbound traffic is allowed.
-- **Scoped to a VPC** — a security group belongs to one VPC and can only be attached to resources in that VPC. Creating it in the wrong VPC would make it unusable for instances in the default VPC.
-- **Description is immutable** — it cannot be edited after creation, so it must match the requirement exactly.
-- **`0.0.0.0/0`** — every IPv4 address. In the console, the *Anywhere-IPv4* source type fills it in. (*Anywhere* without "IPv4" would also add `::/0` for IPv6, which was not requested.)
-- **Security group vs Network ACL** — security groups are stateful and apply at instance level; NACLs are stateless, apply at subnet level and support deny rules.
+- **Security group** - a virtual firewall attached to the network interfaces of instances. It only contains **allow** rules: anything not explicitly allowed is denied.
+- **Stateful** - when inbound traffic is allowed, the response is automatically allowed back out, without an outbound rule. By default, all outbound traffic is allowed.
+- **Scoped to a VPC** - a security group belongs to one VPC and can only be attached to resources in that VPC. Creating it in the wrong VPC would make it unusable for instances in the default VPC.
+- **Description is immutable** - it cannot be edited after creation, so it must match the requirement exactly.
+- **`0.0.0.0/0`** - every IPv4 address. In the console, the *Anywhere-IPv4* source type fills it in. (*Anywhere* without "IPv4" would also add `::/0` for IPv6, which was not requested.)
+- **Security group vs Network ACL** - security groups are stateful and apply at instance level; NACLs are stateless, apply at subnet level and support deny rules.
 
 ## Design & approach
 
@@ -38,7 +38,7 @@ Done in the AWS Management Console:
    - `HTTP` (TCP 80 filled automatically), source type *Anywhere-IPv4* → `0.0.0.0/0`
    - `SSH` (TCP 22 filled automatically), source type *Anywhere-IPv4* → `0.0.0.0/0`
 5. Outbound rules left at the default (all traffic allowed).
-6. Created the security group. The console warned that rules with source `0.0.0.0/0` allow all IP addresses — expected for this lab (see *Personal improvements*).
+6. Created the security group. The console warned that rules with source `0.0.0.0/0` allow all IP addresses - expected for this lab (see *Personal improvements*).
 
 Equivalent AWS CLI commands (not used in the lab, documented for reference):
 
@@ -59,11 +59,11 @@ aws ec2 authorize-security-group-ingress --group-id "$SG_ID" \
 
 ## Verification
 
-**Details tab** — name, exact description, 2 inbound rules and the default outbound rule (account ID masked):
+**Details tab** - name, exact description, 2 inbound rules and the default outbound rule (account ID masked):
 
 ![Security group details](screenshots/sg-details.png)
 
-**Inbound rules tab** — HTTP on TCP 80 and SSH on TCP 22, both from `0.0.0.0/0`:
+**Inbound rules tab** - HTTP on TCP 80 and SSH on TCP 22, both from `0.0.0.0/0`:
 
 ![Inbound rules](screenshots/sg-inbound-rules.png)
 
@@ -97,7 +97,7 @@ Safer alternatives, from best to acceptable:
 ## What I learned
 
 - Security groups are allow-only and stateful: no need for outbound rules to answer allowed inbound traffic.
-- A security group is tied to one VPC — checking the VPC matters as much as checking the region.
+- A security group is tied to one VPC - checking the VPC matters as much as checking the region.
 - The description cannot be changed after creation.
 - `0.0.0.0/0` is fine for a public web port, but SSH should be restricted or replaced by Session Manager.
 

@@ -1,4 +1,4 @@
-# Task 003 — Subnet in the Default VPC
+# Task 003 - Subnet in the Default VPC
 
 > **Domain:** AWS / VPC / Networking
 > **Source:** Training lab *(+ personal notes on CIDR planning, see below)*
@@ -15,12 +15,12 @@ Third step of the incremental AWS migration: carve out a dedicated subnet for up
 
 ## Key concepts
 
-- **VPC** — an isolated private network in AWS. The default VPC always uses `172.31.0.0/16` (65,536 addresses).
-- **Subnet** — a slice of the VPC address range, located in **a single Availability Zone**. Every EC2 instance is launched into a subnet.
-- **CIDR size** — `/24` means 24 fixed bits, so 2^(32-24) = **256 addresses** (`172.31.100.0` → `172.31.100.255`).
-- **CIDR rules for a subnet** — it must fall inside the VPC range, must not overlap another subnet, and must be between `/16` and `/28`.
-- **Why `172.31.100.0/24` is free** — the default VPC has one `/20` subnet per AZ (`172.31.0.0/20`, `172.31.16.0/20`, …). In `us-east-1` (6 AZs) they cover `172.31.0.0` → `172.31.95.255`.
-- **5 reserved addresses** — AWS reserves the first four and the last address of every subnet:
+- **VPC** - an isolated private network in AWS. The default VPC always uses `172.31.0.0/16` (65,536 addresses).
+- **Subnet** - a slice of the VPC address range, located in **a single Availability Zone**. Every EC2 instance is launched into a subnet.
+- **CIDR size** - `/24` means 24 fixed bits, so 2^(32-24) = **256 addresses** (`172.31.100.0` → `172.31.100.255`).
+- **CIDR rules for a subnet** - it must fall inside the VPC range, must not overlap another subnet, and must be between `/16` and `/28`.
+- **Why `172.31.100.0/24` is free** - the default VPC has one `/20` subnet per AZ (`172.31.0.0/20`, `172.31.16.0/20`, …). In `us-east-1` (6 AZs) they cover `172.31.0.0` → `172.31.95.255`.
+- **5 reserved addresses** - AWS reserves the first four and the last address of every subnet:
 
 | Address | Reserved for |
 |---------|--------------|
@@ -31,18 +31,18 @@ Third step of the incremental AWS migration: carve out a dedicated subnet for up
 | `172.31.100.255` | Broadcast (not supported in a VPC, but reserved) |
 
   → a `/24` subnet gives **251 usable addresses**.
-- **Public vs private** — decided by the **route table**, not the name: a subnet is public if its route table sends `0.0.0.0/0` to an Internet Gateway. A new subnet in the default VPC inherits the main route table (which has that route), but unlike default subnets it does **not** auto-assign public IPv4 addresses.
+- **Public vs private** - decided by the **route table**, not the name: a subnet is public if its route table sends `0.0.0.0/0` to an Internet Gateway. A new subnet in the default VPC inherits the main route table (which has that route), but unlike default subnets it does **not** auto-assign public IPv4 addresses.
 
 ## Design & approach
 
 Done in the AWS Management Console:
 
-1. Checked the region: **US East (N. Virginia) — us-east-1**.
+1. Checked the region: **US East (N. Virginia) - us-east-1**.
 2. Opened **VPC → Subnets → Create subnet** (subnets live in the VPC service, not EC2).
 3. Selected the **default VPC** (`172.31.0.0/16`).
 4. Subnet settings:
    - Subnet name: `xfusion-subnet` (creates the `Name` tag)
-   - Availability Zone: *No preference* — no AZ was required
+   - Availability Zone: *No preference* - no AZ was required
    - IPv4 VPC CIDR block: `172.31.0.0/16`
    - IPv4 subnet CIDR block: `172.31.100.0/24`
 5. Created the subnet.
@@ -84,7 +84,7 @@ Observation: the VPC ID differs from the one in [task 002](../task-002-security-
 
 ## Personal improvements
 
-**CIDR planning before creating subnets** — before choosing a block, list what is already used to avoid an overlap error:
+**CIDR planning before creating subnets** - before choosing a block, list what is already used to avoid an overlap error:
 
 ```bash
 aws ec2 describe-subnets --filters Name=vpc-id,Values="$VPC_ID" --region us-east-1 \
