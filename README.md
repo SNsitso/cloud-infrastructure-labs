@@ -35,6 +35,7 @@ Tasks come from a training lab environment unless stated otherwise. Personal imp
 | 002 | [Security group](task-002-security-group/) | AWS EC2 / Network security | Security groups, inbound rules, CIDR, SSH hardening | ✅ |
 | 003 | [Subnet in the default VPC](task-003-subnet/) | AWS VPC / Networking | Subnets, CIDR planning, AZs, reserved addresses | ✅ |
 | 004 | [S3 bucket versioning](task-004-s3-versioning/) | AWS S3 / Data protection | Versioning, delete markers, object recovery | ✅ |
+| 005 | [EBS volume](task-005-ebs-volume/) | AWS EC2 / Block storage | EBS volumes, gp3, Availability Zones, tagging | ✅ |
 
 Status legend: ✅ completed · 🔄 in progress · 📌 extended into a project
 
