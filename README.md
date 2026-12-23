@@ -39,6 +39,7 @@ Tasks come from a training lab environment unless stated otherwise. Personal imp
 | 006 | [EC2 instance](task-006-ec2-instance/) | AWS EC2 / Compute | AMIs, instance types, key pairs, default security group | ✅ |
 | 007 | [Change instance type](task-007-change-instance-type/) | AWS EC2 / Cost optimization | Right-sizing, stop/start lifecycle, public vs Elastic IP | ✅ |
 | 008 | [Stop protection](task-008-stop-protection/) | AWS EC2 / Operational safety | Stop vs termination protection, instance attributes | ✅ |
+| 009 | [Termination protection](task-009-termination-protection/) | AWS EC2 / Operational safety | Termination protection, shutdown behavior, guardrails | ✅ |
 
 Status legend: ✅ completed · 🔄 in progress · 📌 extended into a project
 
